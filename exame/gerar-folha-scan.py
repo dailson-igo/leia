@@ -81,15 +81,15 @@ def campo_id(c, label, x, y, line_end):
 def reg_marks(c):
     """4 quadrados sólidos nos cantos — referência de perspectiva para o scanner.
     Cada marcador tem fundo branco garantindo contraste máximo sobre qualquer cor."""
-    PAD = 1.5 * mm   # margem branca ao redor do quadrado negro
     corners = [
-        (RO,           PH - RO - RM),   # ↖
-        (PW - RO - RM, PH - RO - RM),   # ↗
-        (RO,           RO),              # ↙
-        (PW - RO - RM, RO),              # ↘
+        (RO,           PH - RO - RM),   # ↖ superior (sobre o cabeçalho)
+        (PW - RO - RM, PH - RO - RM),   # ↗ superior (sobre o cabeçalho)
+        (RO,           RO),              # ↙ inferior (sobre branco)
+        (PW - RO - RM, RO),              # ↘ inferior (sobre branco)
     ]
     for (x, y) in corners:
-        # Fundo branco (garante contraste mesmo sobre o header navy)
+        PAD = 2.0 * mm   # margem branca ao redor do quadrado
+        # Fundo branco
         set_fill(c, WHITE)
         c.rect(x - PAD, y - PAD, RM + 2*PAD, RM + 2*PAD, fill=1, stroke=0)
         # Quadrado negro
@@ -111,21 +111,22 @@ def gerar():
     c.setTitle("LEIA! — Folha de Respostas · Escaneamento")
     c.setAuthor("Rodrigo Leão")
 
-    # ── Marcadores de canto
-    reg_marks(c)
-
     # ── Cabeçalho navy ────────────────────────────────────────────────────────
     HEADER_H = 22 * mm
+    NOTCH = 22 * mm   # entalhe branco nos cantos p/ os marcadores ficarem sobre branco
     set_fill(c, NAVY)
-    c.rect(0, PH - HEADER_H, PW, HEADER_H, fill=1, stroke=0)
+    c.rect(NOTCH, PH - HEADER_H, PW - 2*NOTCH, HEADER_H, fill=1, stroke=0)
 
     c.setFont("Helvetica-Bold", 13.5)
     set_fill(c, WHITE)
-    c.drawString(15 * mm, PH - 11 * mm, "LEIA! — Folha de Respostas")
+    c.drawString(24 * mm, PH - 11 * mm, "LEIA! — Folha de Respostas")
     c.setFont("Helvetica", 8)
     set_fill(c, LBLUE)
-    c.drawString(15 * mm, PH - 18 * mm,
+    c.drawString(24 * mm, PH - 18 * mm,
         "Levantamento Integrado de Avaliação em Leitura · v1-alpha · Escaneamento")
+
+    # ── Marcadores de canto (POR ÚLTIMO no topo, para ficarem por cima do header)
+    reg_marks(c)
 
     # ── Caixa de identificação ────────────────────────────────────────────────
     ID_TOP  = PH - HEADER_H - 2 * mm
@@ -268,8 +269,8 @@ def gerar():
     c.line(14*mm, 11*mm, PW - 14*mm, 11*mm)
     c.setFont("Helvetica", 7.5)
     set_fill(c, GRAY)
-    c.drawString(14*mm, 7*mm, "LEIA! · Levantamento Integrado de Avaliação em Leitura")
-    c.drawRightString(PW - 14*mm, 7*mm, "Folha de Respostas · Escaneamento · v1-alpha")
+    c.drawString(24*mm, 7*mm, "LEIA! · Levantamento Integrado de Avaliação em Leitura")
+    c.drawRightString(PW - 24*mm, 7*mm, "Folha de Respostas · Escaneamento · v1-alpha")
 
     c.save()
     print(f"OK · {OUTPUT}")
